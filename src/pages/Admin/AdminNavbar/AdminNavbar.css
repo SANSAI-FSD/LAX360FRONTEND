@@ -1,0 +1,19 @@
+.admin-navbar {
+  width: 100%;
+  background: #1e293b; /* dark slate */
+  padding: 12px 25px;
+  display: flex;
+  gap: 25px;
+  border-bottom: 2px solid #0f172a;
+}
+
+.admin-navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.admin-navbar a:hover {
+  color: #38bdf8; /* sky blue hover */
+}

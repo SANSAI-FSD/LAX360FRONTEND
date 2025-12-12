@@ -1,0 +1,363 @@
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 5%;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero-left {
+  max-width: 45%;
+}
+
+.hero-left h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hero-left h1 span {
+  color: #0f172a;
+}
+
+.hero-left .develop {
+  background: linear-gradient(90deg, #2196f3, #9b5cff);
+    -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: #5a6a85;
+  width: 85%;
+}
+
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+}
+
+.btn-start {
+  background: #000;
+  color: #fff;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-learn {
+  background: #fff;
+  border: 2px solid #dcdcdc;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.hero-right {
+  width: 45%;
+  
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  
+}
+
+.card {
+  padding: 35px 25px;
+  border-radius: 20px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* Card Colors */
+.blue-card {
+  background: linear-gradient(180deg, #0095ff, #0075d1);
+  color: white;
+}
+
+.dark-card {
+  background: #0f172a;
+  color: white;
+}
+
+.purple-card {
+  background: linear-gradient(180deg, #a55bff, #8433ff);
+  color: white;
+}
+
+.white-card {
+  background: white;
+  color: #0f172a;
+  border: 1px solid #f1f1f1;
+}
+
+
+/* ====== Glow Animation ====== */
+
+@keyframes softGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 153, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 153, 255, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(0, 153, 255, 0.3);
+  }
+}
+
+@keyframes purpleGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(135, 70, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(135, 70, 255, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(135, 70, 255, 0.3);
+  }
+}
+
+@keyframes darkGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(20, 20, 20, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(20, 20, 20, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(20, 20, 20, 0.4);
+  }
+}
+
+/* Auto animate cards */
+.blue-card {
+  animation: softGlow 3s infinite ease-in-out;
+}
+
+.purple-card {
+  animation: purpleGlow 3s infinite ease-in-out;
+}
+
+.dark-card {
+  animation: darkGlow 3s infinite ease-in-out;
+}
+
+/* Hover: brighter glow */
+.card:hover {
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ===== Continuous Shake Animation ===== */
+
+@keyframes softShake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(2px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Apply to ALL cards */
+.card {
+  animation: softShake 3s infinite ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+/* Optional: lift a bit on hover */
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.develop {
+  display: inline-block;
+  font-weight: 700;
+
+  /* Animated gradient */
+  background: linear-gradient(
+    90deg,
+    #00eaff,
+    #7b2cff,
+    #ff00d4,
+    #00eaff
+  );
+  background-size: 300% 300%;
+  animation: gradientFlow 4s linear infinite, neonPulse 1.8s ease-in-out infinite;
+
+  /* Show gradient inside text */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Base glow */
+  text-shadow:
+    0 0 8px rgba(0, 238, 255, 0.7),
+    0 0 14px rgba(123, 44, 255, 0.6),
+    0 0 22px rgba(255, 0, 212, 0.5);
+}
+
+/* Make <strong> also glow */
+.develop strong {
+  font-weight: 900;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 10px rgba(0, 238, 255, 0.8),
+    0 0 18px rgba(123, 44, 255, 0.7),
+    0 0 25px rgba(255, 0, 212, 0.6);
+}
+
+/* Gradient movement left → right → left */
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Neon pulse brightness breathing */
+@keyframes neonPulse {
+  0% {
+    text-shadow:
+      0 0 6px rgba(0, 238, 255, 0.5),
+      0 0 12px rgba(123, 44, 255, 0.4),
+      0 0 20px rgba(255, 0, 212, 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(0, 238, 255, 0.9),
+      0 0 20px rgba(123, 44, 255, 0.7),
+      0 0 35px rgba(255, 0, 212, 0.6);
+  }
+  100% {
+    text-shadow:
+      0 0 6px rgba(0, 238, 255, 0.5),
+      0 0 12px rgba(123, 44, 255, 0.4),
+      0 0 20px rgba(255, 0, 212, 0.3);
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .hero {
+    padding: 50px 5%;
+  }
+
+  .hero-left h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    width: 95%;
+  }
+
+  .hero-right {
+    width: 50%;
+  }
+
+  .card-grid {
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .card {
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: 3rem;
+  }
+
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-right {
+    width: 100%;
+  }
+
+  .card-grid {
+    width: 100%;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-left h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr; /* 1 column */
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .card {
+    min-height: 130px;
+  }
+
+  .btn-start,
+  .btn-learn {
+    padding: 12px 22px;
+    font-size: 0.9rem;
+  }
+}
+
+.admin-welcome {
+  color: #ffcb05; /* gold */
+  font-weight: 700;
+  font-size: 4.3rem;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+}
+
+.user-welcome {
+  color: #4ade80; /* green */
+  font-weight: 700;
+  font-size: 1.3rem;
+}

@@ -1,0 +1,114 @@
+/* Container */
+.admin-hire-list {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.admin-hire-list h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Message when no data */
+.admin-hire-list p {
+  text-align: center;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Application card */
+.app-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 5px solid #2563eb;
+}
+
+/* Hover animation */
+.app-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Strong labels */
+.app-card p strong {
+  color: #0f172a;
+}
+
+/* Resume Link */
+.app-card a {
+  display: inline-block;
+  margin-top: 5px;
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.app-card a:hover {
+  text-decoration: underline;
+}
+
+/* Delete button */
+.app-card button {
+  width: fit-content;
+  background: #dc2626;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+  margin-top: 8px;
+}
+
+.app-card button:hover {
+  background: #b91c1c;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .admin-hire-list h2 {
+    font-size: 1.6rem;
+  }
+
+  .app-card {
+    padding: 16px;
+    margin: 12px 0;
+  }
+
+  .app-card p {
+    font-size: 0.95rem;
+  }
+
+  .app-card button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-hire-list {
+    padding: 15px;
+  }
+
+  .app-card {
+    padding: 14px;
+  }
+
+  .app-card a {
+    font-size: 0.9rem;
+  }
+}
