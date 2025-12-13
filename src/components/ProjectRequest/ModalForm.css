@@ -55,7 +55,7 @@
 .modal-form input,
 .modal-form select,
 .modal-form textarea {
-  width: 100%;
+  width: 80%;
   padding: 12px 14px;
   margin-bottom: 14px;
   border: 1px solid #d1d5db;

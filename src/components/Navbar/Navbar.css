@@ -1,117 +1,146 @@
-/* NAVBAR MAIN CONTAINER */
+/* ===========================
+   NAVBAR WRAPPER
+=========================== */
 .navbar {
-  width: 100;
-  background: #020617;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
-  display: flex;
-  justify-content: space-evenly;
-  margin-right: auto;
-  margin-left: auto;
-  padding: 12px 20px;
-  color: white;
   position: sticky;
   top: 0;
-  z-index: 1000;
-}
-
-/* INNER WRAPPER */
-.nav-container {
-  max-width: 1300px;
-  margin: auto;
+  width: 97.3%;
+  background: #0f172a; /* dark navy */
+  padding: 12px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  z-index: 999;
+  border-bottom: 2px solid #1e293b;
+  font-family: "Poppins", sans-serif;
 }
 
-/* LOGO */
+/* ===========================
+   LOGO
+=========================== */
 .nav-logo a {
-  font-size: 24px;
-  font-weight: 700;
   color: #38bdf8;
   text-decoration: none;
+  font-size: 22px;
+  font-weight: 700;
 }
 
-/* NAV LINKS */
-.nav-links {
+/* ===========================
+   NAV LINKS DESKTOP
+=========================== */
+.nav-container {
   display: flex;
   align-items: center;
-  
-  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
 }
 
 .nav-links a {
   color: #e2e8f0;
-  border-radius: 25%;
-  background-color: #38bdf8;
   text-decoration: none;
-  font-size: 20px;
-  transition: color 0.2s ease;
+  font-size: 16px;
+  transition: 0.2s ease;
 }
 
 .nav-links a:hover {
   color: #38bdf8;
 }
 
-/* USER NAME */
-.nav-user {
-  color: #22c55e;
-  font-weight: 600;
-}
 
-/* LOGIN & LOGOUT BUTTONS */
-.logout-btn,
-.login-btn {
-  background: linear-gradient(135deg, #22c55e, #a855f7);
-  border: none;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.logout-btn:hover,
-.login-btn:hover {
-  opacity: 0.9;
-}
-
-/* MOBILE MENU TOGGLE */
+/* ===========================
+   MOBILE MENU BUTTON
+=========================== */
 .nav-toggle {
   display: none;
-  background: transparent;
-  color: white;
-  font-size: 26px;
+  font-size: 28px;
+  background: none;
   border: none;
+  color: white;
   cursor: pointer;
 }
 
-/* MOBILE RESPONSIVE STYLES */
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
 @media (max-width: 768px) {
+
+  /* Hide desktop menu */
+  .nav-links {
+    position: absolute;
+   
+    top: 80px;
+    right: 0;
+    width: 50%;
+    background: #1e293b;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 0;
+    display: none;
+    text-align: center;
+    border-bottom: 2px solid #0f172a;
+  
+    
+  }
+  .navbar{
+    width: 90%;
+    
+  }
+
+  /* When active (menu open) */
+  .nav-links.active {
+    display: flex;
+    animation: slideDown 0.3s ease;
+  }
+
+  /* Mobile toggle button visible */
   .nav-toggle {
     display: block;
   }
 
-  .nav-links {
-    position: absolute;
-    top: 70px;
-    right: 20px;
-    /* background: #0f172a; */
-    flex-direction: column;
-    width: 180px;
-    padding: 20px;
-    display: none;
-    border-radius: 12px;
-    /* border: 1px solid rgba(148, 163, 184, 0.3); */
+  .nav-links a {
+    font-size: 18px;
+    padding: 10px 0;
+  }
+}
+
+/* ===========================
+   SMALL MOBILE SCREENS
+=========================== */
+@media (max-width: 480px) {
+  .nav-logo a {
+    font-size: 20px;
   }
 
-  .nav-links.active {
-    display: flex;
+  .nav-toggle {
+    font-size: 26px;
   }
+}
 
-  .nav-links a,
-  .logout-btn,
-  .login-btn,
-  .nav-user {
-    text-align: left;
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
   }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-btn:hover {
+  color: #38bdf8;
 }

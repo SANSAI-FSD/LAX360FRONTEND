@@ -12,7 +12,7 @@ function AdminNavbar() {
   <Link to="/admin/users">Users</Link>
   <Link to="/admin/enquiries">Enquiries</Link>  
   <Link to="/admin/hiring">Hiring</Link>       
-  <Link to="/admin/service">Service list</Link>
+  {/* <Link to="/admin/service">Service list</Link> */}
   
 </div>
   );

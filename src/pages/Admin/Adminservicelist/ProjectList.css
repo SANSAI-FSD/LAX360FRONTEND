@@ -1,0 +1,65 @@
+/* Page container */
+.project-list-container {
+  padding: 20px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Title */
+.project-list-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Responsive Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Card design */
+.project-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Badge styling */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #000;
+}
+
+/* Status colors */
+.status-badge.pending {
+  background: #fde047; /* yellow */
+}
+
+.status-badge.in-progress {
+  background: #60a5fa; /* sky blue */
+}
+
+.status-badge.completed {
+  background: #4ade80; /* green */
+}
+
+/* Loading text */
+.loading {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 1.2rem;
+}

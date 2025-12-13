@@ -1,85 +1,3 @@
-// import { useState, useEffect } from "react";
-// import { Link, useNavigate } from "react-router-dom";
-
-
-// import "./Navbar.css"; // external CSS
-
-// function Navbar() {
-//   const navigate = useNavigate();
-//   const [menuOpen, setMenuOpen] = useState(false);
-//   const [user, setUser] = useState(null);
-
-//   // Load user from session (passed from AuthPage → NextPage)
-//   useEffect(() => {
-//     const savedUser = sessionStorage.getItem("user");
-//     if (savedUser) {
-//       setUser(JSON.parse(savedUser));
-//     }
-//   }, []);
-
-//   // Logout handler
-//   const handleLogout = async () => {
-//     try {
-//       await fetch("http://localhost:5000/api/auth/logout", {
-//         method: "POST",
-//         credentials: "include",
-//       });
-
-//       sessionStorage.removeItem("user");
-//       navigate("/");
-//     } catch (err) {
-//       console.log("Logout failed:", err);
-//     }
-//   };
-
-//   return (
-//     <nav className="navbar">
-//       <div className="nav-container">
-       
-//         {/* Logo */}
-//         <div className="nav-logo">
-//           <Link to="/next">LAX 360</Link>
-//         </div>
-
-//         {/* Hamburger (mobile) */}
-//         <button
-//           className="nav-toggle"
-//           onClick={() => setMenuOpen(!menuOpen)}
-//         >
-//           ☰
-//         </button>
-
-//         {/* Menu */}
-//         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-//           <Link to="/next" onClick={() => setMenuOpen(false)}>About</Link>
-//           <Link to="/projects" onClick={() => setMenuOpen(false)}>Projects</Link>
-//           <Link to="/contact" onClick={() => setMenuOpen(false)}>Servises</Link>
-//           <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
-
-//           {/* Show username after login */}
-//           {user && (
-//             <span className="nav-user">Hi, {user.name}</span>
-//           )}
-
-//           {/* Logout button */}
-//           {user && (
-//             <button className="logout-btn" onClick={handleLogout}>
-//               Logout
-//             </button>
-//           )}
-
-//           {/* If not logged in */}
-//           {!user && (
-//             <Link to="/" className="login-btn">Login</Link>
-//           )}
-//         </div>
-//       </div>
-//     </nav>
-//   );
-// }
-
-// export default Navbar;
-
 
 // import { useState, useEffect } from "react";
 // import { Link, useNavigate } from "react-router-dom";
@@ -90,18 +8,28 @@
 //   const navigate = useNavigate();
 //   const [menuOpen, setMenuOpen] = useState(false);
 //   const [user, setUser] = useState(null);
+//   const [isAdmin, setIsAdmin] = useState(false);
 
+//   // Load admin status on mount
+//   useEffect(() => {
+//     const adminStatus = localStorage.getItem("isAdmin") === "true";
+//     setIsAdmin(adminStatus);
+//   }, []);
+
+//   const handleLogout = () => {
+//     localStorage.removeItem("isAdmin");
+//     localStorage.removeItem("token");
+//     setUser(null);
+//     navigate("/login");
+//   };
 
 //   return (
 //     <nav className="navbar">
-//      <div className="nav-logo">
-//           <Link to="/next">LAX 360</Link>
-//         </div>
-        
-//       <div className="nav-container">
+//       <div className="nav-logo">
+//         <Link to="/next">LAX 360</Link>
+//       </div>
 
-//         {/* Logo */}
-       
+//       <div className="nav-container">
 
 //         {/* Mobile Toggle */}
 //         <button
@@ -113,31 +41,28 @@
 
 //         {/* Menu */}
 //         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-//           {/* <Link to="/next" onClick={() => setMenuOpen(false)}>About</Link> */}
-//          <Link
-//   to={{ pathname: "/DashBoardHome", hash: "#aboutt" }}
-//   onClick={() => setMenuOpen(false)}
-// >
-//   About
-// </Link>
-// <Link
-//   to={{ pathname: "/DashBoardHome", hash: "#services" }}
-//   onClick={() => setMenuOpen(false)}
-// >
-//   Services
-// </Link>
 
+//           <Link
+//             to={{ pathname: "/DashBoardHome", hash: "#aboutt" }}
+//             onClick={() => setMenuOpen(false)}
+//           >
+//             About
+//           </Link>
 
+//           <Link
+//             to={{ pathname: "/DashBoardHome", hash: "#services" }}
+//             onClick={() => setMenuOpen(false)}
+//           >
+//             Services
+//           </Link>
 
-         
-//           <Link to="/projects" onClick={() => setMenuOpen(false)}>Projects</Link>
-          
-//           <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+//           <Link to="/projects" onClick={() => setMenuOpen(false)}>
+//             Projects
+//           </Link>
 
-//           {/* Greeting */}
-          
-
-         
+//           <Link to="/contact" onClick={() => setMenuOpen(false)}>
+//             Contact
+//           </Link>
 //         </div>
 //       </div>
 //     </nav>
@@ -147,16 +72,17 @@
 // export default Navbar;
 
 
-
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { animateScroll } from "react-scroll";
 
 import "./Navbar.css";
 
 function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const [menuOpen, setMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
 
   // Load admin status on mount
@@ -165,21 +91,38 @@ function Navbar() {
     setIsAdmin(adminStatus);
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem("isAdmin");
-    localStorage.removeItem("token");
-    setUser(null);
-    navigate("/login");
-  };
+  // 👉 Smooth scroll helper
+ const goToSection = (id, offset = -90) => {
+  if (location.pathname !== "/DashBoardHome") {
+    navigate("/DashBoardHome");
+
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.pageYOffset + offset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }, 350);
+  } else {
+    const el = document.getElementById(id);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.pageYOffset + offset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  }
+
+  setMenuOpen(false);
+};
+
 
   return (
     <nav className="navbar">
       <div className="nav-logo">
-        <Link to="/next">LAX 360</Link>
+        <Link to="/DashBoardHome">LAX 360</Link>
       </div>
 
       <div className="nav-container">
-
+        
         {/* Mobile Toggle */}
         <button
           className="nav-toggle"
@@ -191,46 +134,24 @@ function Navbar() {
         {/* Menu */}
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
 
-          <Link
-            to={{ pathname: "/DashBoardHome", hash: "#aboutt" }}
-            onClick={() => setMenuOpen(false)}
-          >
+          <button className="nav-btn" onClick={() => goToSection("aboutt")}>
             About
-          </Link>
+          </button>
 
-          <Link
-            to={{ pathname: "/DashBoardHome", hash: "#services" }}
-            onClick={() => setMenuOpen(false)}
-          >
+          <button className="nav-btn" onClick={() => goToSection("services")}>
             Services
-          </Link>
+          </button>
 
-          <Link to="/projects" onClick={() => setMenuOpen(false)}>
+          <button className="nav-btn" onClick={() => goToSection("Projects",-140)}>
             Projects
-          </Link>
+          </button>
 
-          <Link to="/contact" onClick={() => setMenuOpen(false)}>
+          <button className="nav-btn" onClick={() => goToSection("Contact")}>
             Contact
-          </Link>
+          </button>
 
-          {/* ---------------------- ADMIN LINK ---------------------- */}
-          {/* {isAdmin && (
-            <Link
-              to="/admin"
-              className="admin-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Admin Panel
-            </Link>
-          )} */}
-          {/* --------------------------------------------------------- */}
+          
 
-          {/* Logout Button */}
-          {isAdmin && (
-            <button className="logout-btn" onClick={handleLogout}>
-              Logout
-            </button>
-          )}
         </div>
       </div>
     </nav>
